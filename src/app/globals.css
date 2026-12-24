@@ -1,0 +1,1062 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ink: the page. Plate: raised metal surfaces. */
+  --color-ink: #08090d;
+  --color-graphite: #0c0e14;
+  --color-plate: #12151d;
+  --color-plate-high: #1c202b;
+  --color-line: rgb(190 202 235 / 0.13);
+  --color-line-strong: rgb(190 202 235 / 0.28);
+
+  --color-frost: #eef0f5;
+  --color-mist: #a9afbe;
+  --color-haze: #7f8698;
+
+  /* Accents are the colours of anodized titanium. Used for light and state, never as fills. */
+  --color-volt: #6f9bff;
+  --color-iris: #9d8bff;
+  --color-glace: #74d5ea;
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --content: 84rem;
+  --edge: max(var(--gutter), calc((100vw - var(--content)) / 2));
+  --header: 4.5rem;
+}
+
+@property --mx {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 26%;
+}
+
+@property --my {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    scrollbar-color: #2b303d var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-frost);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  section {
+    scroll-margin-top: var(--header);
+  }
+
+  ::selection {
+    background: rgb(111 155 255 / 0.35);
+    color: var(--color-frost);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Type. One variable family: expanded for display, normal width for reading. */
+@utility type-name {
+  font-stretch: 125%;
+  font-weight: 560;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+@utility type-title {
+  font-stretch: 116%;
+  font-weight: 520;
+  font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+@utility type-heading {
+  font-stretch: 112%;
+  font-weight: 540;
+  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+@utility type-lead {
+  font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+}
+
+@utility type-label {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+@utility edge {
+  padding-inline: var(--edge);
+}
+
+/* Hero entrance. Pure CSS so the first paint never waits for JavaScript. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+}
+
+@keyframes unmask {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@layer components {
+  /* Photographs of the sculpture, shown whenever the live one isn't. Black in them means "no light". */
+  .still {
+    mix-blend-mode: screen;
+  }
+
+  .still img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  html[data-stage="live"] .still {
+    display: none;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 4rem;
+  }
+
+  html[data-stage="live"] .hero {
+    padding-top: 15rem;
+  }
+
+  /* Fills the space above the name and tucks behind it, like the live version. */
+  .hero-still {
+    flex: 1 1 14rem;
+    min-height: 0;
+    margin-bottom: -3.5vw;
+  }
+
+  .hero-still img {
+    object-position: 50% 100%;
+  }
+
+  .hero-name {
+    /* Optical alignment: the H's side bearing would otherwise indent it from the text below. */
+    margin-left: -0.055em;
+  }
+
+  .hero-line {
+    display: inline-block;
+    overflow: clip;
+    /* Room for the overshoot of round letters inside the mask. */
+    padding: 0.05em 0.03em 0.03em 0;
+    margin: -0.05em -0.03em -0.03em 0;
+  }
+
+  .hero-line > span {
+    display: inline-block;
+    /* The letters catch light from the sculpture above the gap between the two words. This has to sit on the
+       element that moves: clipped backgrounds don't paint through a transformed child. */
+    background: radial-gradient(150% 230% at 100% -60%, #fff 38%, #98a3bb 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-line:last-child > span {
+    background-image: radial-gradient(150% 230% at 0% -60%, #fff 38%, #98a3bb 100%);
+  }
+
+  @media (width < 48rem) {
+    .hero-line {
+      display: block;
+    }
+
+    .hero-line > span {
+      background-image: radial-gradient(130% 260% at 50% -90%, #fff 45%, #aab3c8 100%) !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-line > span {
+      animation: unmask 1.25s var(--ease-out-expo) both;
+    }
+
+    .hero-rise > * {
+      animation: rise 1s var(--ease-out-soft) both;
+      animation-delay: 0.35s;
+    }
+
+    .hero-rise > :nth-child(2) {
+      animation-delay: 0.45s;
+    }
+  }
+
+  /* About. The copy leaves room for the live sculpture, or spreads over two columns when there is none. */
+  .about {
+    padding-block: 7rem;
+  }
+
+  .about-text {
+    margin-top: 2rem;
+    font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  html[data-stage="live"] .about {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+  }
+
+  @media (width >= 48rem) {
+    .about-text {
+      margin-top: 2.5rem;
+    }
+
+    html[data-stage="live"] .about {
+      min-height: 125svh;
+    }
+
+    html[data-stage="live"] .about-copy {
+      width: 52%;
+      margin-left: auto;
+    }
+  }
+
+  @media (width >= 64rem) {
+    html:not([data-stage="live"]) .about-copy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    html:not([data-stage="live"]) .about-text {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (width >= 80rem) {
+    html[data-stage="live"] .about-copy {
+      width: 47%;
+    }
+  }
+
+  /* The slot for the shared canvas in the opening scene. It sticks behind the hero and About. */
+  .stage-slot-top {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    margin-bottom: -100lvh;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .stage-slot-top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60vmax 46vmax at 50% 38%, rgb(74 98 190 / 0.15), transparent 70%);
+  }
+
+  .stage-host {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.9s ease-out;
+  }
+
+  .stage-host[data-ready] {
+    opacity: 1;
+  }
+
+  /* Layer diagram. By default it is a plain two-column list. With live 3D it becomes a pinned scene. */
+  .layers-view {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+    padding-block: 3rem 6rem;
+  }
+
+  .layers-still {
+    max-width: 26rem;
+    justify-self: center;
+  }
+
+  .layers-list {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .layer p {
+    color: var(--color-mist);
+  }
+
+  @media (width >= 48rem) {
+    .layers-view {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .layers-list {
+      grid-column: 2;
+    }
+  }
+
+  /* The last screen of this height is spent under the skills sheet, which slides over it. */
+  html[data-stage="live"] .layers {
+    height: 520svh;
+  }
+
+  .layers-track {
+    position: absolute;
+    inset: 0 0 100svh;
+    pointer-events: none;
+  }
+
+  html[data-stage="live"] .layers-view {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100svh;
+    padding-block: 0;
+  }
+
+  html[data-stage="live"] .layers-list {
+    position: absolute;
+    top: calc(var(--header) + 2svh);
+    right: var(--edge);
+    bottom: 4svh;
+    left: 47%;
+    gap: 0;
+    grid-template-rows: repeat(5, 1fr);
+    align-items: center;
+  }
+
+  @media (width >= 48rem) {
+    html[data-stage="live"] .layers-list {
+      left: 57%;
+    }
+  }
+
+  html[data-stage="live"] .layer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+  }
+
+  /* A phone on its side only has room for the five names. The details stay available to screen readers. */
+  @media (height < 34rem) {
+    html[data-stage="live"] .layer p {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  html[data-stage="live"] .layer::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 10px);
+    width: var(--reach, 0px);
+    height: 1px;
+    background: linear-gradient(to right, var(--color-frost), var(--color-line-strong) 70%);
+    opacity: 0.45;
+    transform-origin: right;
+    transition: transform 0.9s var(--ease-out-expo), opacity 0.5s;
+  }
+
+  .layer h3 {
+    transition: color 0.45s;
+  }
+
+  .layers[data-armed] .layer h3,
+  .layers[data-armed] .layer p {
+    transition: opacity 0.6s, translate 0.9s var(--ease-out-expo), color 0.45s;
+  }
+
+  .layers[data-armed] .layer:not([data-active]) h3 {
+    color: var(--color-haze);
+  }
+
+  .layers[data-armed] .layer:not([data-active]) p {
+    color: var(--color-haze);
+  }
+
+  .layers[data-armed] .layer[data-active]::before {
+    opacity: 1;
+  }
+
+  .layers[data-armed] .layer:not([data-shown]) h3,
+  .layers[data-armed] .layer:not([data-shown]) p {
+    opacity: 0;
+    translate: 1rem 0;
+  }
+
+  .layers[data-armed] .layer:not([data-shown])::before {
+    transform: scaleX(0);
+  }
+
+  /* Slides up over the pinned scene above it. */
+  .sheet {
+    position: relative;
+    z-index: 1;
+    background: var(--color-ink);
+  }
+
+  html[data-stage="live"] .sheet {
+    margin-top: -100svh;
+    border-radius: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0 0;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 -40px 80px rgb(0 0 0 / 0.65);
+  }
+
+  /* Without JavaScript the header can't react to scrolling, and the menu can't open. */
+  @media (scripting: none) {
+    .site-header {
+      background: rgb(8 9 13 / 0.8);
+      backdrop-filter: blur(24px);
+    }
+
+    .menu-button {
+      display: none;
+    }
+  }
+
+  /* Phone and tablet menu. A native dialog, so focus trapping and Escape come from the browser. */
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-frost);
+    background: var(--color-ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out-soft), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+  }
+
+  @starting-style {
+    .menu[open] {
+      opacity: 0;
+    }
+  }
+
+  .menu[open] .menu-item {
+    animation: rise 0.7s var(--ease-out-expo) both;
+  }
+
+  /* Holds the page still behind the open menu, and keeps the scrollbar's space so nothing shifts. */
+  html:has(.menu[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  /* Brushed metal plate. The light is a soft ellipse at (--mx, --my), revealed through a map of fine scratches,
+     which is what makes it read as brushed metal and not as a gradient. */
+  .plate {
+    --tint: var(--color-volt);
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    background:
+      radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--tint) 13%, transparent), transparent 62%),
+      linear-gradient(168deg, #1f232e, #141720 42%, #0e1017);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      inset 0 0 0 1px rgb(190 202 235 / 0.09),
+      0 24px 48px -28px rgb(0 0 0 / 0.9);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.45s var(--ease-out-soft), --mx 0.45s var(--ease-out-soft), --my 0.45s var(--ease-out-soft);
+  }
+
+  .plate[data-tint="violet"] {
+    --tint: var(--color-iris);
+  }
+
+  .plate[data-tint="cyan"] {
+    --tint: var(--color-glace);
+  }
+
+  .plate::before,
+  .plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .plate::before {
+    background: radial-gradient(26rem 34rem at var(--mx) var(--my), rgb(226 233 255 / 0.42), rgb(226 233 255 / 0.13) 52%, transparent);
+    mask: url("/textures/brushed.webp") 0 0 / 640px 256px;
+  }
+
+  /* The rim catches the same light. */
+  .plate::after {
+    z-index: 1;
+    padding: 1px;
+    background: radial-gradient(15rem 15rem at var(--mx) var(--my), rgb(255 255 255 / 0.8), transparent);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  /* Skill cards: the proportions of a payment card. */
+  .wallet {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.5rem), 1fr));
+  }
+
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 100%;
+    aspect-ratio: 85.6 / 53.98;
+    padding: clamp(1.25rem, 1.8vw, 1.75rem);
+  }
+
+  .skill-names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.125rem;
+    max-width: 23rem;
+    line-height: 1.4;
+  }
+
+  .skill-names li {
+    color: var(--color-mist);
+    transition: color 0.35s var(--ease-out-soft);
+  }
+
+  @media (hover: hover) {
+    .plate:hover .skill-names li {
+      color: var(--color-frost);
+      transition-delay: calc(var(--n) * 45ms);
+    }
+  }
+
+  /* Once the cards have been dealt, light runs across their labels in reading order. */
+  @keyframes label-lit {
+    40% {
+      color: #fff;
+    }
+  }
+
+  [data-dealt] .skill-names li {
+    animation: label-lit 0.9s calc(var(--i) * 90ms + var(--n) * 70ms) ease-out;
+  }
+
+  .engraving ellipse {
+    fill: #161a24;
+    stroke: currentColor;
+    stroke-width: 0.7;
+  }
+
+  .engraving {
+    color: rgb(190 202 235 / 0.3);
+    overflow: visible;
+  }
+
+  .engraving g {
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+
+  .engraving [data-lit] {
+    color: var(--tint);
+  }
+
+  .engraving .engraving-core {
+    stroke: var(--tint);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    transform: none;
+  }
+
+  .engraving .engraving-core ellipse {
+    fill: url("#engraving-glow");
+    stroke: none;
+  }
+
+  @media (hover: hover) {
+    .plate:hover .engraving g {
+      transform: translateY(calc(var(--tier) * 5px));
+    }
+  }
+
+  /* On phones the cards stack while scrolling, like cards in a wallet, each leaving its name visible. */
+  @media (width < 40rem) {
+    .wallet {
+      --peek: clamp(3rem, calc((100svh - var(--header) - 16rem) / 6), 3.75rem);
+      display: block;
+    }
+
+    /* The bottom margins line up the lower edges of the finished stack, so all cards leave together.
+       The negative top margins cancel them out in normal flow, so the cards start evenly spaced. */
+    .wallet > li {
+      position: sticky;
+      top: calc(var(--header) + 0.75rem + var(--i) * var(--peek));
+      margin-bottom: calc((5 - var(--i)) * var(--peek));
+    }
+
+    .wallet > li + li {
+      margin-top: calc(1rem - (6 - var(--i)) * var(--peek));
+    }
+
+    /* Holds the finished stack on screen for a moment. */
+    .wallet::after {
+      content: "";
+      display: block;
+      height: 22svh;
+    }
+
+    .skill-card {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.2),
+        inset 0 0 0 1px rgb(190 202 235 / 0.1),
+        0 -14px 28px -10px rgb(0 0 0 / 0.75);
+    }
+
+    .skill-names li {
+      color: var(--color-frost);
+    }
+  }
+
+  /* List items marked with a short rule instead of a bullet. */
+  .point {
+    position: relative;
+    padding-left: 1.75rem;
+    text-wrap: pretty;
+  }
+
+  .point::before {
+    content: "";
+    position: absolute;
+    top: 0.8em;
+    left: 0;
+    width: 0.875rem;
+    height: 1px;
+    background: var(--color-line-strong);
+  }
+
+  /* Time axis. --at, --from and --to are fractions of the whole period, so everything is drawn to scale. */
+  .axis {
+    position: relative;
+    height: 13.5rem;
+    color: var(--color-haze);
+    font-size: 0.9375rem;
+  }
+
+  .axis-year {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--at) * 100%);
+    border-left: 1px solid var(--color-line);
+    padding-left: 0.5rem;
+  }
+
+  /* Marks the open end of the axis. There is only room for it on the vertical version. */
+  .axis-now {
+    display: none;
+  }
+
+  .axis-lanes {
+    position: absolute;
+    inset: 2.75rem 0 0;
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .axis-lane {
+    position: relative;
+  }
+
+  .axis-bar {
+    position: absolute;
+    top: 0;
+    left: calc(var(--from) * 100%);
+    width: calc((var(--to) - var(--from)) * 100%);
+    height: 0.5rem;
+    transition: color 0.4s;
+  }
+
+  /* Holds the bar in steel and, on top of it, the lit version. The margin all round leaves room for the glow. */
+  .axis-fill {
+    position: absolute;
+    inset: -1.5rem;
+  }
+
+  .axis-fill::before,
+  .axis-fill::after {
+    content: "";
+    position: absolute;
+    inset: 1.5rem;
+    border-radius: 99px;
+  }
+
+  .axis-fill::before {
+    background: linear-gradient(#3a4152, #1d212c);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  .axis-fill::after {
+    background: linear-gradient(90deg, #a7bfff, #5f8cff);
+    box-shadow: 0 0 22px rgb(95 140 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.6);
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-out-soft);
+  }
+
+  .axis-bar[data-active] {
+    color: var(--color-frost);
+  }
+
+  .axis-bar[data-active] .axis-fill::after {
+    opacity: 1;
+  }
+
+  .axis-bar span {
+    position: absolute;
+    top: 0.75rem;
+    left: 0;
+    white-space: nowrap;
+  }
+
+  /* Ongoing roles run off the end of the axis instead of stopping. They need no margin there, and on phones it
+     would stick out of the page. */
+  .axis-bar[data-ongoing] .axis-fill {
+    right: 0;
+    mask: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+
+  .axis-bar[data-ongoing] .axis-fill::before,
+  .axis-bar[data-ongoing] .axis-fill::after {
+    right: 0;
+    border-radius: 99px 0 0 99px;
+  }
+
+  @media (width >= 64rem) {
+    .axis {
+      position: sticky;
+      top: calc(var(--header) + 3rem);
+      height: min(34rem, calc(100svh - var(--header) - 7rem));
+    }
+
+    .axis-year {
+      top: auto;
+      right: 0;
+      bottom: calc(var(--at) * 100%);
+      left: 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--color-line);
+      padding: 0 0 0.375rem;
+    }
+
+    .axis-now {
+      display: block;
+      border-bottom-color: transparent;
+    }
+
+    .axis-lanes {
+      inset: 0 0 0 5rem;
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      gap: 2.25rem;
+    }
+
+    .axis-lane {
+      width: 0.5rem;
+    }
+
+    .axis-bar {
+      top: auto;
+      bottom: calc(var(--from) * 100%);
+      left: 0;
+      width: 100%;
+      height: calc((var(--to) - var(--from)) * 100%);
+    }
+
+    .axis-fill::before {
+      background: linear-gradient(90deg, #3a4152, #1d212c);
+      box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.18);
+    }
+
+    .axis-fill::after {
+      background: linear-gradient(0deg, #a7bfff, #5f8cff);
+    }
+
+    .axis-bar span {
+      top: auto;
+      bottom: 0;
+      left: calc(100% + 0.75rem);
+      line-height: 1;
+    }
+
+    .axis-bar[data-ongoing] .axis-fill {
+      top: 0;
+      right: -1.5rem;
+      mask: linear-gradient(0deg, #000 calc(100% - 6rem), transparent);
+    }
+
+    .axis-bar[data-ongoing] .axis-fill::before,
+    .axis-bar[data-ongoing] .axis-fill::after {
+      top: 0;
+      right: 1.5rem;
+      border-radius: 0 0 99px 99px;
+    }
+  }
+
+  /* Three light passes of the same render, added together. The group itself is added to whatever is behind it,
+     so black in a render reads as "no light" and never as a black box. */
+  .relit {
+    isolation: isolate;
+    mix-blend-mode: screen;
+  }
+
+  .relit-pass {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: screen;
+  }
+
+  .relit-pass img {
+    object-fit: cover;
+  }
+
+  /* Projects */
+  .project-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .project-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: #0a0b10;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  /* Bleeds past the panel on every open side, because the image drifts a little as the light moves. */
+  .project-visual {
+    position: relative;
+    width: calc(100% + 2rem);
+    margin: -1rem -1rem 0;
+    aspect-ratio: 4 / 3;
+    mask: linear-gradient(#000 72%, transparent);
+  }
+
+  .project-copy {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding: 0 1.5rem 2rem;
+    margin-top: -1.5rem;
+  }
+
+  @media (width >= 40rem) {
+    .project-copy {
+      padding: 0 2.5rem 2.75rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .project-panel {
+      height: 100%;
+      transform-origin: 50% 0;
+    }
+
+    .project-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-ink);
+      opacity: var(--shade, 0);
+      pointer-events: none;
+    }
+
+    .project-visual {
+      position: absolute;
+      inset: -1.5rem -1.5rem -1.5rem 30%;
+      width: auto;
+      margin: 0;
+      aspect-ratio: auto;
+      mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.06) 10%, rgb(0 0 0 / 0.24) 22%, rgb(0 0 0 / 0.62) 36%, #000 56%);
+    }
+
+    .project-copy {
+      height: 100%;
+      width: min(46%, 35rem);
+      margin: 0;
+      padding: clamp(2rem, 3.4vw, 3.25rem);
+      align-content: space-between;
+    }
+  }
+
+  /* Pinning needs room for a whole panel, so short windows get a plain list. */
+  @media (width >= 64rem) and (height >= 42rem) {
+    .project-stack {
+      --top: calc(var(--header) + 1.25rem);
+      --peek: 0.875rem;
+      display: block;
+    }
+
+    .project-stack > li {
+      position: sticky;
+      top: calc(var(--top) + var(--i) * var(--peek));
+      height: min(46rem, calc(100svh - var(--top) - var(--count) * var(--peek) - 0.75rem));
+      margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--peek));
+    }
+
+    .project-stack > li + li {
+      margin-top: calc(22svh - (var(--count) - var(--i)) * var(--peek));
+    }
+  }
+
+  /* Award */
+  .award {
+    position: relative;
+    display: flex;
+    min-height: 30rem;
+    height: 100%;
+    padding: 1.5rem;
+  }
+
+  .award-visual {
+    position: absolute;
+    top: -2.5rem;
+    right: -3.5rem;
+    width: min(25rem, 88%);
+    aspect-ratio: 1;
+  }
+
+  @media (width >= 48rem) {
+    .award {
+      padding: 2rem;
+    }
+
+    .award-visual {
+      top: -4.25rem;
+      right: -4.25rem;
+      width: min(28rem, 56%);
+    }
+  }
+
+  /* Contact */
+  .stage-slot-contact {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  .contact-copy {
+    min-height: 100svh;
+  }
+
+  /* Without the live stage the photograph scrolls with the page, and the scene is tall enough to keep the
+     button clear of the metal. */
+  html:not([data-stage="live"]) :is(.stage-slot-contact, .contact-copy) {
+    min-height: max(100svh, 54rem);
+  }
+
+  html:not([data-stage="live"]) .stage-slot-contact {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+    mix-blend-mode: screen;
+  }
+
+  .contact-still {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(75vw, 44rem);
+    translate: -50% 0;
+    mask: linear-gradient(#000 60%, transparent 97%);
+  }
+
+  /* The details scroll up over the sculpture, on a scrim that keeps them readable. */
+  .contact-foot {
+    padding-block: 9rem 2.5rem;
+    background: linear-gradient(transparent, rgb(8 9 13 / 0.78) 8rem, rgb(8 9 13 / 0.94));
+  }
+
+  .contact-details {
+    display: grid;
+    gap: 1.75rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), auto));
+    justify-content: space-between;
+  }
+
+  .contact-details dt {
+    color: var(--color-haze);
+  }
+}
