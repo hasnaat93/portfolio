@@ -1,7 +1,8 @@
 /**
  * Five forward deployed and agentic engineering projects. Each lives in its own repository and has its own hosted demo.
  * Facts here come from the repositories' committed code and docs. The data in all five is synthetic and the companies
- * are invented. The hosted demos replay recorded model decisions, with the tools and rules running live.
+ * are invented. The hosted demos replay recorded model decisions, with the tools and rules running live. Specgate
+ * has no tools: its site replays recorded Claude Code runs and runs its gate live.
  */
 
 export type FdeProject = {
@@ -17,17 +18,17 @@ export type FdeProject = {
 };
 
 export const fdeIntro =
-  "Five projects for invented companies, on synthetic data. Each hosted demo replays recorded model decisions against live tools.";
+  "Five projects for invented companies, on synthetic data. The hosted demos replay recorded model decisions and call no model. Tools and rules run live. Specgate runs its gate live on recorded Claude Code runs.";
 
 export const fdeProjects: readonly FdeProject[] = [
   {
     id: "faultline-rca",
     name: "Faultline",
     kind: "Incident root-cause analysis",
-    problem: "Finds the cause of an incident at an invented online grocer, with the evidence behind every sentence.",
+    problem: "Finds the cause of an incident at an invented online grocer, with the cited evidence for each claim and a label for how well it is supported.",
     points: [
       "A second agent in a fresh context tries to knock down the first agent's draft cause.",
-      "A deterministic checker drops or downgrades any claim whose cited evidence is missing or misquoted.",
+      "A deterministic checker compares each cited quote with the evidence it cites, and downgrades or drops claims whose citations fail.",
     ],
     tools: ["TypeScript", "Next.js", "MCP", "SQLite", "Claude Code"],
   },
@@ -35,10 +36,10 @@ export const fdeProjects: readonly FdeProject[] = [
     id: "plainquery-bi",
     name: "Plainquery",
     kind: "Governed analytics",
-    problem: "Answers questions about parcel-locker data in plain language, using metric definitions the business has agreed.",
+    problem: "Answers questions about parcel-locker data in plain language, using metric definitions kept in one YAML file.",
     points: [
       "Metrics are defined once in YAML. Every generated query is parsed and checked by a guard before DuckDB runs it.",
-      "Each number in an answer must trace to a cell of the result, or the answer is withheld.",
+      "Each number in an answer must trace to a result cell or to a figure the server computes from cells, or the answer is withheld.",
     ],
     tools: ["Python", "DuckDB", "sqlglot", "FastAPI", "MCP"],
   },
@@ -57,10 +58,10 @@ export const fdeProjects: readonly FdeProject[] = [
     id: "citebase-kb",
     name: "Citebase",
     kind: "Cited knowledge search",
-    problem: "Finds answers in an invented logistics company's documents, with a quote and page for each claim.",
+    problem: "Finds answers in an invented logistics company's documents, with a quote from the source document behind each claim.",
     points: [
       "Search is limited by the asker's role, and a document outside that role is never a candidate.",
-      "A checker confirms each quote against the cited passage and flags sources that have been superseded.",
+      "A checker confirms each quote against the cited passage. It drops a sentence that relies only on superseded documents, unless the sentence says they are old.",
     ],
     tools: ["Python", "FastAPI", "NumPy", "BM25", "MCP"],
   },
@@ -71,7 +72,7 @@ export const fdeProjects: readonly FdeProject[] = [
     problem: "Drafts a bug triage for an invented freight carrier and holds every write until a person approves it.",
     points: [
       "An approval is bound to a hash of the exact arguments, so a changed call needs a new approval.",
-      "Writes carry idempotency keys and a hash-chained journal, so a retry never doubles an effect.",
+      "Writes carry host-made idempotency keys, so a retry against the simulated services does not repeat an effect. A hash-chained journal records every step.",
     ],
     tools: ["TypeScript", "Next.js", "MCP", "Zod", "Claude Code"],
   },

@@ -2,7 +2,7 @@ import { ArrowOut, GitHub } from "@/components/ui/icons";
 import { codeUrl, demoUrl, fdeIntro, fdeProjects } from "@/content/fde-projects";
 
 const link =
-  "inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-base transition-colors duration-300 ease-out-soft hover:border-frost/60 hover:bg-plate-high/70";
+  "inline-flex min-h-11 scroll-mb-8 items-center gap-2 rounded-full border border-line-strong px-5 text-base transition-colors duration-300 ease-out-soft hover:border-frost/60 hover:bg-plate-high/70";
 
 /** A compact index of the five forward deployed projects. Each one has its own repository and hosted demo. */
 export function FdeProjects() {
