@@ -49,7 +49,7 @@ export const fdeProjects: readonly FdeProject[] = [
     kind: "Guardrails for a coding agent",
     problem: "Keeps a coding agent to a spec that a person has approved, before it writes tests or code.",
     points: [
-      "The rules are Claude Code hooks, not prompts. If the hook that checks each tool call fails, the call is denied.",
+      "The rules are Claude Code hooks, not prompts. If the hook hits an error while it checks a tool call, the call is denied.",
       "The approval is bound to the hash of the spec text, so an edited spec needs a new approval.",
     ],
     tools: ["Claude Code hooks", "Claude Code skills", "Node.js", "Next.js", "Java"],
@@ -69,7 +69,7 @@ export const fdeProjects: readonly FdeProject[] = [
     id: "signoff-ops",
     name: "Signoff Ops",
     kind: "Gated agent writes",
-    problem: "Drafts a bug triage for an invented freight carrier and holds every write until a person approves it.",
+    problem: "Drafts a bug triage for an invented freight carrier and holds every write it is allowed to make at an approval slip until the approver decides.",
     points: [
       "An approval is bound to a hash of the exact arguments, so a changed call needs a new approval.",
       "Writes carry host-made idempotency keys, so a retry against the simulated services does not repeat an effect. A hash-chained journal records every step.",
