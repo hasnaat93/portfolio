@@ -25,10 +25,10 @@ export const fdeProjects: readonly FdeProject[] = [
     id: "faultline-rca",
     name: "Faultline",
     kind: "Incident root-cause analysis",
-    problem: "Finds the cause of an incident at an invented online grocer, with the cited evidence for each claim and a label for how well it is supported.",
+    problem: "Investigates an incident at an invented online grocer and writes up a cause, or says the evidence is not enough. Claims carry cited quotes and a label for how well they are supported.",
     points: [
       "A second agent in a fresh context tries to knock down the first agent's draft cause.",
-      "A deterministic checker compares each cited quote with the evidence it cites, and downgrades or drops claims whose citations fail.",
+      "A deterministic checker compares each cited quote with the evidence it cites. A confirmed or likely claim without enough valid citations is downgraded or dropped.",
     ],
     tools: ["TypeScript", "Next.js", "MCP", "SQLite", "Claude Code"],
   },
@@ -49,7 +49,7 @@ export const fdeProjects: readonly FdeProject[] = [
     kind: "Guardrails for a coding agent",
     problem: "Keeps a coding agent to a spec that a person has approved, before it writes tests or code.",
     points: [
-      "The rules are Claude Code hooks, not prompts. A hook that errors denies the call.",
+      "The rules are Claude Code hooks, not prompts. If the hook that checks each tool call fails, the call is denied.",
       "The approval is bound to the hash of the spec text, so an edited spec needs a new approval.",
     ],
     tools: ["Claude Code hooks", "Claude Code skills", "Node.js", "Next.js", "Java"],
@@ -58,9 +58,9 @@ export const fdeProjects: readonly FdeProject[] = [
     id: "citebase-kb",
     name: "Citebase",
     kind: "Cited knowledge search",
-    problem: "Finds answers in an invented logistics company's documents, with a quote from the source document behind each claim.",
+    problem: "Finds answers in an invented logistics company's documents, with a checked quote from the source behind each answer sentence it keeps.",
     points: [
-      "Search is limited by the asker's role, and a document outside that role is never a candidate.",
+      "Search is limited to the role it is called with, and a document outside that role is never a candidate. In the demo the role is a switch, not a login.",
       "A checker confirms each quote against the cited passage. It drops a sentence that relies only on superseded documents, unless the sentence says they are old.",
     ],
     tools: ["Python", "FastAPI", "NumPy", "BM25", "MCP"],
