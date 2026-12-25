@@ -1,5 +1,6 @@
 import { RelitPanel } from "@/components/ui/RelitPanel";
 import { projects } from "@/content/projects";
+import { FdeProjects } from "./FdeProjects";
 
 /** Full-height panels. On large screens each one slides over the last, which steps back into the dark. */
 export function Projects() {
@@ -44,6 +45,7 @@ export function Projects() {
           </li>
         ))}
       </ol>
+      <FdeProjects />
     </section>
   );
 }
