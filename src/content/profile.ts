@@ -24,6 +24,12 @@ export type Cv = {
 
 export const cvs: readonly Cv[] = [
   {
+    id: "ai",
+    label: "AI engineering & data science",
+    href: "/cv/Hasnat-Ahmed-AI-Engineer-Data-Science-CV.pdf",
+    fileName: "Hasnat-Ahmed-AI-Engineer-Data-Science-CV.pdf",
+  },
+  {
     id: "bi",
     label: "BI & data engineering",
     href: "/cv/Hasnat-Ahmed-BI-Engineer-CV.pdf",
@@ -38,7 +44,7 @@ export const cvs: readonly Cv[] = [
 ];
 
 /** The CV that the one-click "Download My CV" button serves. Change the id to switch the default. */
-const DEFAULT_CV_ID: Cv["id"] = "bi";
+const DEFAULT_CV_ID: Cv["id"] = "ai";
 
 export const defaultCv: Cv = cvs.find((cv) => cv.id === DEFAULT_CV_ID) ?? cvs[0];
 

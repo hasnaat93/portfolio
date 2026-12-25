@@ -13,7 +13,7 @@ type Props = {
 
 /**
  * One click on the label downloads the default CV.
- * The chevron opens both versions for anyone who wants the other one. Phones drop the chevron to keep both
+ * The chevron opens every version for anyone who wants another one. Phones drop the chevron to keep both
  * hero buttons on one row; the contact section lists every version there.
  */
 export function CvDownload({ opens = "up", className = "" }: Props) {

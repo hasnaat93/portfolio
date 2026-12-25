@@ -1,5 +1,7 @@
 # Hasnat Ahmed – portfolio
 
+Live at **[hasnat-ahmed.vercel.app](https://hasnat-ahmed.vercel.app)**
+
 One-page portfolio built with Next.js, TypeScript, Tailwind CSS, Three.js (React Three Fiber), GSAP, Lenis and Motion.
 
 ## Run it
@@ -34,7 +36,7 @@ All text lives in `src/content`. No component needs to change for a content upda
 
 **Replace a CV:** overwrite the PDF in `public/cv` and keep the file name.
 
-**Change which CV the main button downloads:** set `DEFAULT_CV_ID` in `src/content/profile.ts` to `"bi"` or `"fde"`.
+**Change which CV the main button downloads:** set `DEFAULT_CV_ID` in `src/content/profile.ts` to `"ai"`, `"bi"` or `"fde"`.
 
 **Add a course badge:** put the image in `public/badges` and add an entry to `courses` in `credentials.ts`. Leave out `badge` and `verifyUrl` if the course has none.
 
@@ -46,7 +48,7 @@ Any host that runs Next.js works. On Vercel, import the repository and deploy wi
 
 Set `NEXT_PUBLIC_SITE_URL` to the public address, for example `https://example.com`. It is used for the canonical URL, the sitemap and social previews. On Vercel you can skip it until you have your own domain.
 
-Both PDFs in `public/cv` can be downloaded by anyone, and they include a phone number.
+Everything in `public/cv` can be downloaded by anyone, so check the contact details in a CV before adding it.
 
 ## How it is built
 
