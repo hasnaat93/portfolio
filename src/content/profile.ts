@@ -2,9 +2,9 @@
 
 export const profile = {
   name: "Hasnat Ahmed",
-  headline: "Software Engineer | FinTech & BI Systems",
+  headline: "Software Engineer | AI Engineering & Data Science",
   intro:
-    "I build the backend services that move card payments, and the pipelines and reports that make their data useful.",
+    "I build AI agents and test them against real engineering tickets, and the SQL, pipelines and reports that make data useful.",
   location: "Lahore, Pakistan",
   email: "hasnaat93@gmail.com",
 } as const;

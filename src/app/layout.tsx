@@ -12,9 +12,9 @@ const mona = Mona_Sans({
   display: "swap",
 });
 
-const title = `${profile.name} – Software Engineer, FinTech & BI Systems`;
+const title = `${profile.name} – Software Engineer, AI Engineering & Data Science`;
 const description =
-  "Software engineer in Lahore, Pakistan. Java services for card payments, and the SQL, ETL and BI dashboards that report on them.";
+  "Software engineer in Lahore, Pakistan, working in AI engineering and data science: Claude Code agents, Python, SQL and data pipelines.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

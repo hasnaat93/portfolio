@@ -9,6 +9,7 @@ const SOCIAL_ICONS = { linkedin: LinkedIn, github: GitHub };
 
 export function Hero() {
   const [first, last] = profile.name.split(" ");
+  const [role, focus] = profile.headline.split(" | ");
 
   return (
     <section id="top" className="hero relative flex min-h-svh flex-col justify-end pb-[max(1.25rem,3.4svh)]">
@@ -27,8 +28,11 @@ export function Hero() {
 
         <div className="hero-rise mt-5 grid gap-x-12 gap-y-6 md:mt-8 xl:grid-cols-[minmax(0,33rem)_1fr] xl:items-end">
           <div>
-            <p className="text-[min(4.4vw,1.375rem)] font-medium tracking-[-0.018em] whitespace-nowrap text-frost">
-              {profile.headline}
+            {/* One line from `sm` up. On phones it breaks at the bar, which is then hidden. */}
+            <p className="text-lg leading-snug font-medium tracking-[-0.018em] text-frost sm:text-[1.375rem]">
+              <span className="max-sm:block">{role}</span>
+              <span className="max-sm:hidden"> | </span>
+              <span className="max-sm:block">{focus}</span>
             </p>
             <p className="mt-2.5 text-pretty text-mist md:mt-3 md:text-lg">{profile.intro}</p>
           </div>
